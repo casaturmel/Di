@@ -2,15 +2,15 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Album</title>
+<title>Album Fotografico</title>
 
 <style>
 body{
     margin:0;
-    font-family:Arial,sans-serif;
     background:#fafafa;
+    font-family:Arial,sans-serif;
 }
 
 h1{
@@ -31,6 +31,11 @@ h1{
     object-fit:cover;
     border-radius:8px;
     cursor:pointer;
+    transition:0.3s;
+}
+
+.album img:hover{
+    transform:scale(1.03);
 }
 
 .lightbox{
@@ -40,59 +45,79 @@ h1{
     background:rgba(0,0,0,.95);
     justify-content:center;
     align-items:center;
+    z-index:9999;
 }
 
 .lightbox img{
     max-width:95%;
     max-height:95%;
+    object-fit:contain;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
 }
 </style>
 </head>
 <body>
 
-<h1 id="titolo"></h1>
+<h1 id="titolo">Caricamento...</h1>
 
-<div class="album" id="album"></div>
+<div id="album" class="album"></div>
 
 <div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
     <img id="grande">
 </div>
 
 <script>
 
-window.onload = () => {
-    showImage(0);
-};
-
-// cartella da visualizzare
-const folder = "album/Spongebob/Mariage/";
-
 fetch("./foto.json")
-.then(r => r.json())
+.then(response => response.json())
 .then(data => {
 
-    document.getElementById('titolo').textContent = data.titolo;
+    document.getElementById("titolo").textContent = data.titolo;
 
-    const album = document.getElementById('album');
+    const album = document.getElementById("album");
 
     data.foto.forEach(file => {
 
-        const img = document.createElement('img');
+        const img = document.createElement("img");
 
         img.src = data.cartella + file;
 
-        img.onclick = () => {
-            document.getElementById('grande').src = img.src;
-            document.getElementById('lightbox').style.display = 'flex';
-        };
+        img.alt = file;
+
+        img.addEventListener("click", () => {
+            document.getElementById("grande").src = img.src;
+            document.getElementById("lightbox").style.display = "flex";
+        });
 
         album.appendChild(img);
+
     });
 
+})
+.catch(error => {
+    console.error("Errore caricamento JSON:", error);
+    document.getElementById("titolo").textContent =
+        "Errore caricamento album";
 });
-document.getElementById('lightbox').onclick = () =>{
-    document.getElementById('lightbox').style.display = 'none';
-};
+
+document.querySelector(".close").addEventListener("click", () => {
+    document.getElementById("lightbox").style.display = "none";
+});
+
+document.getElementById("lightbox").addEventListener("click", (e) => {
+    if(e.target.id === "lightbox"){
+        document.getElementById("lightbox").style.display = "none";
+    }
+});
 
 </script>
 
