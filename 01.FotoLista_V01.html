@@ -160,7 +160,7 @@ async function loadAlbums(){
 
     try{
 
-        const response = await fetch("foto.json");
+        const response = await fetch("albums.json");
         albums = await response.json();
 
         renderAlbums();
@@ -185,7 +185,7 @@ async function loadAlbums(){
         console.error(err);
 
         albumsContainer.innerHTML =
-        "<p style='text-align:center'>Errore caricamento foto.json</p>";
+        "<p style='text-align:center'>Errore caricamento albums.json</p>";
     }
 }
 
