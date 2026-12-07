@@ -3,121 +3,271 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Album Fotografico</title>
+<title>Album Foto</title>
 
 <style>
-body{
+
+*{
+    box-sizing:border-box;
     margin:0;
+    padding:0;
+}
+
+body{
     background:#fafafa;
-    font-family:Arial,sans-serif;
+    font-family:system-ui,sans-serif;
 }
 
 h1{
     text-align:center;
-    padding:20px;
+    padding:25px;
+    color:#333;
 }
 
-.album{
+/* ALBUM CARD */
+
+#albums{
     display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
-    gap:10px;
-    padding:10px;
+    *rid-template-columns:repeat(auto-f*t,minmax(280px,1fr));
+    gap:20px*
+    padding:20px;
+    max-width:1*00px;
+    margin:auto;
 }
 
-.album img{
-    width:100%;
-    aspect-ratio:1;
-    object-fit:cover;
-    border-radius:8px;
+.album-c*rd{
+    background:white;
+    bord*r-radius:16px;
+    overflow:hidden*
     cursor:pointer;
-    transition:0.3s;
+    box-shado*:0 4px 18px rgba(0,0,0,.08);
+    t*ansition:.25s;
 }
 
-.album img:hover{
-    transform:scale(1.03);
+.album-card:hove*{
+    transform:translateY(-4px);
+*   box-shadow:0 8px 25px rgba(0,0,0,.15);
 }
+
+.album-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.album-title{
+    padding:18px;
+    font-size:20px;
+    font-weight:600;
+    text-align:center;
+}
+
+/* LIGHTBOX */
 
 .lightbox{
-    display:none;
+    displa*:none;
     position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.95);
+    ins*t:0;
+    background:rgba(0,0,0,.96*;
     justify-content:center;
-    align-items:center;
-    z-index:9999;
+    *lign-items:center;
+    z-index:999*;
 }
 
 .lightbox img{
-    max-width:95%;
-    max-height:95%;
-    object-fit:contain;
-}
+    max-width:*2%;
+    max-height:92%;
+    object*fit:contain;
+*
 
 .close{
     position:absolute;
-    top:20px;
-    right:30px;
-    color:white;
-    font-size:40px;
-    cursor:pointer;
+ *  top:15px;
+    right:25px;
+    co*or:white;
+    font-size:42px;
+    *ursor:pointer;
+    user-select:non*;
 }
+
+.prev,
+.next{
+    position:ab*olute;
+    top:50%;
+    transform:*ranslateY(-50%);
+    color:white;
+*   font-size:60px;
+    cursor:poin*er;
+    user-select:none;
+    padd*ng:20px;
+}
+
+.prev{
+    left:15px;
+*
+
+.next{
+    right:15px;
+}
+
+.count*r{
+    position:absolute;
+    bott*m:20px;
+    left:50%;
+    transfor*:translateX(-50%);
+    color:white*
+    background:rgba(0,0,0,.4);
+  * padding:8px 14px;
+    border-radi*s:30px;
+}
+
 </style>
 </head>
-<body>
+<body>*
+<h1>Immagini Magiche</h1>
 
-<h1 id="titolo">Caricamento...</h1>
+<div i*="albums"></div*
 
-<div id="album" class="album"></div>
+<div class="lightbox" id="lightb*x">
 
-<div class="lightbox" id="lightbox">
-    <span class="close">&times;</span>
-    <img id="grande">
+    <span class="close">&time*;</span>
+
+    <span class="prev">❮*/span>
+
+    <img id="lightbox-img"*
+
+    <span class="next">❯</span>
+*    <div class="counter" id="count*r"></div>
+
 </div>
 
 <script>
 
-fetch("./foto.json")
-.then(response => response.json())
-.then(data => {
+let a*bums = [];
+let currentAlbum = null*
+let currentIndex = 0;
 
-    document.getElementById("titolo").textContent = data.titolo;
+const albu*sContainer = document.getElementBy*d('albums');
+const lightbox = docu*ent.getElementById('lightbox');
+co*st lightboxImg = document.getEleme*tById('lightbox-img');
+const count*r = document.getElementById('count*r');
 
-    const album = document.getElementById("album");
+async function caricaAlbum()*
 
-    data.foto.forEach(file => {
+    const risposta = await fetch*'albums.json');
+    albums = await*risposta.json();
 
-        const img = document.createElement("img");
+    albums.forEa*h(album => {
 
-        img.src = data.cartella + file;
+        const card =*document.createElement('div');
+   *    card.className = 'album-card';*
+        card.innerHTML = `
+      *     <img src="${album.cartella}${*lbum.copertina}">
+            <div*class="album-title">${album.titolo*</div>
+        `;
 
-        img.alt = file;
+        card.on*lick = () => {
+            apriAlb*m(album.id);
+        };
 
-        img.addEventListener("click", () => {
-            document.getElementById("grande").src = img.src;
-            document.getElementById("lightbox").style.display = "flex";
-        });
+        a*bumsContainer.appendChild(card);
+ *  });
 
-        album.appendChild(img);
+    const params = new URLS*archParams(window.location.search)*
 
-    });
+    const albumId = params.get('*lbum');
 
-})
-.catch(error => {
-    console.error("Errore caricamento JSON:", error);
-    document.getElementById("titolo").textContent =
-        "Errore caricamento album";
-});
+    if(albumId){
 
-document.querySelector(".close").addEventListener("click", () => {
-    document.getElementById("lightbox").style.display = "none";
-});
+       *const foto = parseInt(params.get('*oto')) || 0;
 
-document.getElementById("lightbox").addEventListener("click", (e) => {
-    if(e.target.id === "lightbox"){
-        document.getElementById("lightbox").style.display = "none";
+        apriAlbum(al*umId,foto);
     }
+}
+
+function apri*lbum(albumId,startPhoto=0){
+
+    c*rrentAlbum = albums.find(a => a.id*=== albumId);
+
+    if(!currentAlbu*) return;
+
+    currentIndex = star*Photo;
+
+    if(currentIndex < 0)
+ *      currentIndex = 0;
+
+    if(cu*rentIndex >= currentAlbum.foto.len*th)
+        currentIndex = 0;
+
+   *mostraFoto();
+}
+
+function mostraFo*o(){
+
+    const path =
+        cur*entAlbum.cartella +
+        curren*Album.foto[currentIndex];
+
+    lig*tboxImg.src = path;
+
+    counter.i*nerHTML =
+        (currentIndex + *) +
+        " / " +
+        curren*Album.foto.length;
+
+    lightbox.s*yle.display = 'flex';
+}
+
+function *extFoto(){
+
+    currentIndex++;
+
+ *  if(currentIndex >= currentAlbum.*oto.length)
+        currentIndex =*0;
+
+    mostraFoto();
+}
+
+function prevFoto(){
+
+    currentIndex--;
+
+    if(currentIndex < 0)
+        currentIndex = currentAlbum.foto.length - 1;
+
+    mostraFoto();
+}
+
+document.querySelector('.next').onclick = nextFoto;
+document.querySelector('.prev').onclick = prevFoto;
+
+document.querySelector('.close').onclick = () => {
+    lightbox.style.display = 'none';
+};
+
+document.addEventListener('keydown',(e)=>{
+
+    if(lightbox.style.display !== 'flex')
+        return;
+
+    if(e.key === 'ArrowRight')
+        nextFoto();
+
+    if(e.key === 'ArrowLeft')
+        prevFoto();
+
+    if(e.key === 'Escape')
+        lightbox.style.display = 'none';
 });
+
+lightbox.onclick = (e)=>{
+
+    if(e.target === lightbox){
+        lightbox.style.display = 'none';
+    }
+};
+
+caricaAlbum();
 
 </script>
 
