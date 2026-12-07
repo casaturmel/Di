@@ -1,11 +1,15 @@
-{
-  "titolo": "Mariage",
-  "cartella": "album/Spongebob/Mariage/",
-  "foto": [
-    "Epongentile_Matr_00.png",
-    "Epongentile_Matr_01.png",
-    "Epongentile_Matr_02.png",
-    "Epongentile_Matr_03.png",
-    "Epongentile_Matr_04.png"
-  ]
-}
+[
+  {
+    "id": "mariage",
+    "titolo": "Mariage",
+    "cartella": "album/Spongebob/Mariage/",
+    "copertina": "Epongentile_Matr_00.png",
+    "foto": [
+      "Epongentile_Matr_00.png",
+      "Epongentile_Matr_01.png",
+      "Epongentile_Matr_02.png",
+      "Epongentile_Matr_03.png",
+      "Epongentile_Matr_04.png"
+    ]
+  }
+]
