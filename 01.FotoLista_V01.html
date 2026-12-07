@@ -74,7 +74,7 @@ fetch(folder + "foto.json")
     data.foto.forEach(file => {
 
         const img = document.createElement('img');
-        img.src = folder + file;
+img.src = data.cartella + file;
 
         img.onclick = () => {
             document.getElementById('grande').src = img.src;
