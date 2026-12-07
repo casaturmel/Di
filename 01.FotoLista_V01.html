@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Album Foto</title>
+
+<title>Immagini Magiche</title>
 
 <style>
 
 *{
-    box-sizing:border-box;
     margin:0;
     padding:0;
+    box-sizing:border-box;
 }
 
 body{
-    background:#fafafa;
-    font-family:system-ui,sans-serif;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f5f5f5;
 }
 
 h1{
@@ -24,29 +25,28 @@ h1{
     color:#333;
 }
 
-/* ALBUM CARD */
+/* ALBUM */
 
 #albums{
     display:grid;
-    *rid-template-columns:repeat(auto-f*t,minmax(280px,1fr));
-    gap:20px*
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
     padding:20px;
-    max-width:1*00px;
+    max-width:1200px;
     margin:auto;
 }
 
-.album-c*rd{
-    background:white;
-    bord*r-radius:16px;
-    overflow:hidden*
+.album-card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
     cursor:pointer;
-    box-shado*:0 4px 18px rgba(0,0,0,.08);
-    t*ansition:.25s;
+    box-shadow:0 4px 12px rgba(0,0,0,.12);
+    transition:.25s;
 }
 
-.album-card:hove*{
-    transform:translateY(-4px);
-*   box-shadow:0 8px 25px rgba(0,0,0,.15);
+.album-card:hover{
+    transform:translateY(-5px);
 }
 
 .album-card img{
@@ -56,218 +56,255 @@ h1{
 }
 
 .album-title{
-    padding:18px;
-    font-size:20px;
-    font-weight:600;
+    padding:15px;
     text-align:center;
+    font-size:20px;
+    font-weight:bold;
 }
 
 /* LIGHTBOX */
 
 .lightbox{
-    displa*:none;
+    display:none;
     position:fixed;
-    ins*t:0;
-    background:rgba(0,0,0,.96*;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.95);
     justify-content:center;
-    *lign-items:center;
-    z-index:999*;
+    align-items:center;
+    z-index:9999;
 }
 
 .lightbox img{
-    max-width:*2%;
-    max-height:92%;
-    object*fit:contain;
-*
+    max-width:90%;
+    max-height:90%;
+}
 
 .close{
     position:absolute;
- *  top:15px;
     right:25px;
-    co*or:white;
-    font-size:42px;
-    *ursor:pointer;
-    user-select:non*;
+    top:15px;
+    color:#fff;
+    font-size:50px;
+    cursor:pointer;
 }
 
 .prev,
 .next{
-    position:ab*olute;
+    position:absolute;
     top:50%;
-    transform:*ranslateY(-50%);
+    transform:translateY(-50%);
     color:white;
-*   font-size:60px;
-    cursor:poin*er;
+    font-size:60px;
+    cursor:pointer;
     user-select:none;
-    padd*ng:20px;
+    padding:15px;
 }
 
 .prev{
     left:15px;
-*
+}
 
 .next{
     right:15px;
 }
 
-.count*r{
+.counter{
     position:absolute;
-    bott*m:20px;
+    bottom:20px;
     left:50%;
-    transfor*:translateX(-50%);
-    color:white*
-    background:rgba(0,0,0,.4);
-  * padding:8px 14px;
-    border-radi*s:30px;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,.5);
+    color:white;
+    padding:8px 15px;
+    border-radius:20px;
 }
 
 </style>
+
 </head>
-<body>*
+<body>
+
 <h1>Immagini Magiche</h1>
 
-<div i*="albums"></div*
+<div id="albums"></div>
 
-<div class="lightbox" id="lightb*x">
+<div class="lightbox" id="lightbox">
 
-    <span class="close">&time*;</span>
+    <span class="close">&times;</span>
 
-    <span class="prev">❮*/span>
+    <span class="prev">❮</span>
 
-    <img id="lightbox-img"*
+    <img id="lightbox-img">
 
     <span class="next">❯</span>
-*    <div class="counter" id="count*r"></div>
+
+    <div class="counter" id="counter"></div>
 
 </div>
 
 <script>
 
-let a*bums = [];
-let currentAlbum = null*
+let albums = [];
+let currentAlbum = null;
 let currentIndex = 0;
 
-const albu*sContainer = document.getElementBy*d('albums');
-const lightbox = docu*ent.getElementById('lightbox');
-co*st lightboxImg = document.getEleme*tById('lightbox-img');
-const count*r = document.getElementById('count*r');
+const albumsContainer = document.getElementById("albums");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const counter = document.getElementById("counter");
 
-async function caricaAlbum()*
+async function loadAlbums(){
 
-    const risposta = await fetch*'albums.json');
-    albums = await*risposta.json();
+    try{
 
-    albums.forEa*h(album => {
+        const response = await fetch("albums.json");
+        albums = await response.json();
 
-        const card =*document.createElement('div');
-   *    card.className = 'album-card';*
-        card.innerHTML = `
-      *     <img src="${album.cartella}${*lbum.copertina}">
-            <div*class="album-title">${album.titolo*</div>
-        `;
+        renderAlbums();
 
-        card.on*lick = () => {
-            apriAlb*m(album.id);
-        };
+        const params = new URLSearchParams(window.location.search);
 
-        a*bumsContainer.appendChild(card);
- *  });
+        const albumId = params.get("album");
 
-    const params = new URLS*archParams(window.location.search)*
+        if(albumId){
 
-    const albumId = params.get('*lbum');
+            let foto = parseInt(params.get("foto"));
 
-    if(albumId){
+            if(isNaN(foto)){
+                foto = 0;
+            }
 
-       *const foto = parseInt(params.get('*oto')) || 0;
+            openAlbum(albumId,foto);
+        }
 
-        apriAlbum(al*umId,foto);
+    }catch(err){
+
+        console.error(err);
+
+        albumsContainer.innerHTML =
+        "<p style='text-align:center'>Errore caricamento albums.json</p>";
     }
 }
 
-function apri*lbum(albumId,startPhoto=0){
+function renderAlbums(){
 
-    c*rrentAlbum = albums.find(a => a.id*=== albumId);
+    albumsContainer.innerHTML = "";
 
-    if(!currentAlbu*) return;
+    albums.forEach(album=>{
 
-    currentIndex = star*Photo;
+        const card = document.createElement("div");
+
+        card.className = "album-card";
+
+        card.innerHTML = `
+            <img src="${album.cartella}${album.copertina}">
+            <div class="album-title">
+                ${album.titolo}
+            </div>
+        `;
+
+        card.onclick = ()=>openAlbum(album.id);
+
+        albumsContainer.appendChild(card);
+    });
+}
+
+function openAlbum(albumId,startPhoto=0){
+
+    currentAlbum =
+        albums.find(a=>a.id === albumId);
+
+    if(!currentAlbum) return;
+
+    currentIndex = startPhoto;
 
     if(currentIndex < 0)
- *      currentIndex = 0;
-
-    if(cu*rentIndex >= currentAlbum.foto.len*th)
         currentIndex = 0;
 
-   *mostraFoto();
+    if(currentIndex >= currentAlbum.foto.length)
+        currentIndex = 0;
+
+    showPhoto();
 }
 
-function mostraFo*o(){
+function showPhoto(){
 
-    const path =
-        cur*entAlbum.cartella +
-        curren*Album.foto[currentIndex];
+    lightbox.style.display = "flex";
 
-    lig*tboxImg.src = path;
+    lightboxImg.src =
+        currentAlbum.cartella +
+        currentAlbum.foto[currentIndex];
 
-    counter.i*nerHTML =
-        (currentIndex + *) +
+    counter.textContent =
+        (currentIndex + 1) +
         " / " +
-        curren*Album.foto.length;
-
-    lightbox.s*yle.display = 'flex';
+        currentAlbum.foto.length;
 }
 
-function *extFoto(){
+function nextPhoto(){
 
     currentIndex++;
 
- *  if(currentIndex >= currentAlbum.*oto.length)
-        currentIndex =*0;
+    if(currentIndex >= currentAlbum.foto.length){
+        currentIndex = 0;
+    }
 
-    mostraFoto();
+    showPhoto();
 }
 
-function prevFoto(){
+function prevPhoto(){
 
     currentIndex--;
 
-    if(currentIndex < 0)
-        currentIndex = currentAlbum.foto.length - 1;
+    if(currentIndex < 0){
+        currentIndex =
+            currentAlbum.foto.length - 1;
+    }
 
-    mostraFoto();
+    showPhoto();
 }
 
-document.querySelector('.next').onclick = nextFoto;
-document.querySelector('.prev').onclick = prevFoto;
+document.querySelector(".close").onclick = ()=>{
 
-document.querySelector('.close').onclick = () => {
-    lightbox.style.display = 'none';
+    lightbox.style.display = "none";
 };
 
-document.addEventListener('keydown',(e)=>{
+document.querySelector(".next").onclick = ()=>{
 
-    if(lightbox.style.display !== 'flex')
+    nextPhoto();
+};
+
+document.querySelector(".prev").onclick = ()=>{
+
+    prevPhoto();
+};
+
+document.addEventListener("keydown",e=>{
+
+    if(lightbox.style.display !== "flex")
         return;
 
-    if(e.key === 'ArrowRight')
-        nextFoto();
+    if(e.key === "ArrowRight")
+        nextPhoto();
 
-    if(e.key === 'ArrowLeft')
-        prevFoto();
+    if(e.key === "ArrowLeft")
+        prevPhoto();
 
-    if(e.key === 'Escape')
-        lightbox.style.display = 'none';
+    if(e.key === "Escape")
+        lightbox.style.display = "none";
 });
 
-lightbox.onclick = (e)=>{
+lightbox.addEventListener("click",e=>{
 
     if(e.target === lightbox){
-        lightbox.style.display = 'none';
+        lightbox.style.display = "none";
     }
-};
+});
 
-caricaAlbum();
+loadAlbums();
 
 </script>
 
