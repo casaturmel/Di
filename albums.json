@@ -38,5 +38,21 @@
       "Epongentile_O_00.png",
       "Epongentile_O_01.png"
     ]
+  },
+    {
+    "id": "matrimonio",
+    "titolo": "Matrimonio",
+    "cartella": "album/TimonPumba/Matrimonio/",
+    "copertina": "TiPumbad_Matr_00.png",
+    "foto": [
+      "TiPumbad_Matr_00.png",
+      "TiPumbad_Matr_01.png",
+      "TiPumbad_Matr_02.png",
+      "TiPumbad_Matr_03.png",
+      "TiPumbad_Matr_04.png",
+      "TiPumbad_Matr_05.png",
+      "TiPumbad_Matr_06.png",
+      "TiPumbad_Matr_07.png"
+    ]
   }
 ]
