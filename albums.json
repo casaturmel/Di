@@ -29,16 +29,6 @@
       "Epongentile_Matr_21.png"
     ]
   },
-  {
-    "id": "sardigna",
-    "titolo": "Sardigna",
-    "cartella": "album/Spongebob/Sardigna/",
-    "copertina": "Epongentile_O_00.png",
-    "foto": [
-      "Epongentile_O_00.png",
-      "Epongentile_O_01.png"
-    ]
-  },
     {
     "id": "matrimonio",
     "titolo": "Matrimonio",
@@ -54,5 +44,15 @@
       "TiPumbad_Matr_06.png",
       "TiPumbad_Matr_07.png"
     ]
-  }
+  },
+ {
+    "id": "sardigna",
+    "titolo": "Sardigna",
+    "cartella": "album/Spongebob/Sardigna/",
+    "copertina": "Epongentile_O_00.png",
+    "foto": [
+      "Epongentile_O_00.png",
+      "Epongentile_O_01.png"
+    ]
+  }  
 ]
